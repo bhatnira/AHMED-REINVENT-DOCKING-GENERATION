@@ -1,0 +1,63 @@
+# REINVENT Scoring Configuration for Glide Docking
+# 
+# This configuration file sets up REINVENT's scoring pipeline with Glide docking
+# as a custom scoring component.
+#
+# Usage:
+#   python -m reinvent --config scoring_glide_docking.toml
+
+[logging]
+level = "INFO"
+format = "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+[mode]
+type = "scoring"
+
+[scoring]
+# Name of the SMILES scoring protocol
+name = "glide_docking_scoring"
+
+# Number of parallel threads for scoring
+parallel = 1
+
+# Disable intermediate transforms (since we're using Glide directly)
+use_prior = false
+
+[[scoring.components]]
+name = "glide_docking"
+# Component type: custom scoring component
+component_type = "custom"
+weight = 1.0
+parameters = """
+{
+    "grid_zip": "/home/nbhatta1/Documents/ahmed-gen-dockingScore/grid-H-removed_2/grid-H-removed_2.zip",
+    "schrodinger_path": "/opt/schrodinger/2024-3",
+    "precision": "SP",
+    "timeout": 300,
+    "keep_temp_files": false,
+    "log_file": "glide_scoring.log"
+}
+"""
+
+# Alternative configuration with XP precision (slower but more accurate)
+# [[scoring.components]]
+# name = "glide_docking_xp"
+# component_type = "custom"
+# weight = 1.0
+# parameters = """
+# {
+#     "grid_zip": "/home/nbhatta1/Documents/ahmed-gen-dockingScore/grid-H-removed_2/grid-H-removed_2.zip",
+#     "schrodinger_path": "/opt/schrodinger/2024-3",
+#     "precision": "XP",
+#     "timeout": 600,
+#     "keep_temp_files": false,
+#     "normalize_scores": true,
+#     "log_file": "glide_scoring_xp.log"
+# }
+# """
+
+[scoring.post_processing]
+# Scale scores to [0, 1] range for stability
+scale_type = "sigmoid"
+offset = 0.0
+slope = 1.0

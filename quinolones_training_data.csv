@@ -1,0 +1,17 @@
+Compound,SMILES,MIC90 (μM),MIC90_numeric,Scaffold,Valid
+Avarofloxacin  ,O=C(C1=CN(C2CC2)C3=C(C=C(F)C(N4C/C(CCC4)=C(F)\CN)=C3OC)C1=O)O,50.0,50.0,C=C1CCCN(c2ccc3c(=O)ccn(C4CC4)c3c2)C1,True
+Balofloxacin,CNC1CCCN(C1)C2=C(C=C3C(=C2OC)N(C=C(C3=O)C(=O)O)C4CC4)F,16.0,16.0,O=c1ccn(C2CC2)c2cc(N3CCCCC3)ccc12,True
+Cadrofloxacin ,O=C(O)C1=CN(C2=C(C1=O)C=C(C(N3C[C@@H](NCC3)C)=C2OC(F)F)F)C4CC4,3.0,3.0,O=c1ccn(C2CC2)c2cc(N3CCNCC3)ccc12,True
+Clinafloxacin ,C1CC1N2C=C(C(=O)C3=CC(=C(C(=C32)Cl)N4CCC(C4)N)F)C(=O)O,4.0,4.0,O=c1ccn(C2CC2)c2cc(N3CCCC3)ccc12,True
+Danofloxacin (mesylate) ,CN1C[C@@H]2C[C@H]1CN2C3=C(C=C4C(=C3)N(C=C(C4=O)C(=O)O)C5CC5)F.CS(=O)(=O)O,48.0,48.0,O=c1ccn(C2CC2)c2cc(N3C[C@@H]4C[C@H]3CN4)ccc12,True
+Delafloxacin,C1C(CN1C2=C(C=C3C(=C2Cl)N(C=C(C3=O)C(=O)O)C4=C(C=C(C(=N4)N)F)F)F)O,12.0,12.0,O=c1ccn(-c2ccccn2)c2cc(N3CCC3)ccc12,True
+Enrofloxacin ,CCN1CCN(CC1)C2=C(C=C3C(=C2)N(C=C(C3=O)C(=O)O)C4CC4)F,23.0,23.0,O=c1ccn(C2CC2)c2cc(N3CCNCC3)ccc12,True
+Finafloxacin ,C1CC1N2C=C(C(=O)C3=CC(=C(C(=C32)C#N)N4C[C@H]5[C@H](C4)OCCN5)F)C(=O)O,42.0,42.0,O=c1ccn(C2CC2)c2cc(N3C[C@@H]4NCCO[C@H]4C3)ccc12,True
+Gepotidacin ,C1CC2=CC(=NC=C2OC1)CNC3CCN(CC3)C[C@H]4CN5C(=O)C=CC6=C5N4C(=O)C=N6,32.0,32.0,O=c1ccc2ncc(=O)n3c2n1C[C@@H]3CN1CCC(NCc2cc3c(cn2)OCCC3)CC1,True
+Levofloxacin,C[C@H]1COC2=C3N1C=C(C(=O)C3=CC(=C2N4CCN(CC4)C)F)C(=O)O,10.0,10.0,O=c1ccn2c3c(c(N4CCNCC4)ccc13)OCC2,True
+Marbofloxacin ,CN1CCN(CC1)C2=C(C=C3C4=C2OCN(N4C=C(C3=O)C(=O)O)C)F,8.0,8.0,O=c1ccn2c3c(c(N4CCNCC4)ccc13)OCN2,True
+Moxifloxacin Hydrochloride,COC1=C2C(=CC(=C1N3C[C@@H]4CCCN[C@@H]4C3)F)C(=O)C(=CN2C5CC5)C(=O)O.Cl,4.0,4.0,O=c1ccn(C2CC2)c2cc(N3C[C@@H]4CCCN[C@@H]4C3)ccc12,True
+Orbifloxacin  ,C[C@@H]1CN(C[C@@H](N1)C)C2=C(C3=C(C(=C2F)F)C(=O)C(=CN3C4CC4)C(=O)O)F,16.0,16.0,O=c1ccn(C2CC2)c2cc(N3CCNCC3)ccc12,True
+Prulifloxacin ,CC1N2C3=CC(=C(C=C3C(=O)C(=C2S1)C(=O)O)F)N4CCN(CC4)CC5=C(OC(=O)O5)C,50.0,50.0,O=c1occ(CN2CCN(c3ccc4c(=O)cc5n(c4c3)CS5)CC2)o1,True
+Sitafloxacin (hydrate) ,C1CC12CN(C[C@H]2N)C3=C(C=C4C(=C3Cl)N(C=C(C4=O)C(=O)O)[C@@H]5C[C@@H]5F)F.O,0.4,0.4,O=c1ccn(C2CC2)c2cc(N3CCC4(CC4)C3)ccc12,True
+Sparfloxacin,C[C@@H]1CN(C[C@@H](N1)C)C2=C(C(=C3C(=C2F)N(C=C(C3=O)C(=O)O)C4CC4)N)F,8.0,8.0,O=c1ccn(C2CC2)c2cc(N3CCNCC3)ccc12,True

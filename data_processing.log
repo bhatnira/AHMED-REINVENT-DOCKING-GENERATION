@@ -1,0 +1,42 @@
+2026-03-29 23:12:23 - INFO - Loading Excel file: quinolones_MIC_with_structures (1).xlsx
+2026-03-29 23:12:23 - INFO - Loaded 42 rows from Excel
+2026-03-29 23:12:23 - INFO - Filtering compounds by MIC90 <= 50.0 μM
+2026-03-29 23:12:23 - INFO - Filtered to 16 compounds with MIC90 <= 50.0 μM
+2026-03-29 23:12:23 - INFO - Processing 16 compounds
+2026-03-29 23:12:23 - WARNING - Error extracting scaffold: module 'rdkit.Chem.Scaffolds' has no attribute 'MurckoScaffold'
+2026-03-29 23:12:23 - WARNING - Error extracting scaffold: module 'rdkit.Chem.Scaffolds' has no attribute 'MurckoScaffold'
+2026-03-29 23:12:23 - WARNING - Error extracting scaffold: module 'rdkit.Chem.Scaffolds' has no attribute 'MurckoScaffold'
+2026-03-29 23:12:23 - WARNING - Error extracting scaffold: module 'rdkit.Chem.Scaffolds' has no attribute 'MurckoScaffold'
+2026-03-29 23:12:23 - WARNING - Error extracting scaffold: module 'rdkit.Chem.Scaffolds' has no attribute 'MurckoScaffold'
+2026-03-29 23:12:23 - WARNING - Error extracting scaffold: module 'rdkit.Chem.Scaffolds' has no attribute 'MurckoScaffold'
+2026-03-29 23:12:23 - WARNING - Error extracting scaffold: module 'rdkit.Chem.Scaffolds' has no attribute 'MurckoScaffold'
+2026-03-29 23:12:23 - WARNING - Error extracting scaffold: module 'rdkit.Chem.Scaffolds' has no attribute 'MurckoScaffold'
+2026-03-29 23:12:23 - WARNING - Error extracting scaffold: module 'rdkit.Chem.Scaffolds' has no attribute 'MurckoScaffold'
+2026-03-29 23:12:23 - WARNING - Error extracting scaffold: module 'rdkit.Chem.Scaffolds' has no attribute 'MurckoScaffold'
+2026-03-29 23:12:23 - WARNING - Error extracting scaffold: module 'rdkit.Chem.Scaffolds' has no attribute 'MurckoScaffold'
+2026-03-29 23:12:23 - WARNING - Error extracting scaffold: module 'rdkit.Chem.Scaffolds' has no attribute 'MurckoScaffold'
+2026-03-29 23:12:23 - WARNING - Error extracting scaffold: module 'rdkit.Chem.Scaffolds' has no attribute 'MurckoScaffold'
+2026-03-29 23:12:23 - WARNING - Error extracting scaffold: module 'rdkit.Chem.Scaffolds' has no attribute 'MurckoScaffold'
+2026-03-29 23:12:23 - WARNING - Error extracting scaffold: module 'rdkit.Chem.Scaffolds' has no attribute 'MurckoScaffold'
+2026-03-29 23:12:23 - WARNING - Error extracting scaffold: module 'rdkit.Chem.Scaffolds' has no attribute 'MurckoScaffold'
+2026-03-29 23:12:23 - INFO - Processing complete: 16 valid, 0 invalid
+2026-03-29 23:12:23 - INFO - Extracting unique scaffolds
+2026-03-29 23:12:23 - INFO - Found 0 unique scaffolds
+2026-03-29 23:12:23 - INFO - Saving training data to quinolones_training_data.csv
+2026-03-29 23:12:39 - INFO - Loading Excel file: quinolones_MIC_with_structures (1).xlsx
+2026-03-29 23:12:39 - INFO - Loaded 42 rows from Excel
+2026-03-29 23:12:39 - INFO - Filtering compounds by MIC90 <= 50.0 μM
+2026-03-29 23:12:39 - INFO - Filtered to 16 compounds with MIC90 <= 50.0 μM
+2026-03-29 23:12:39 - INFO - Processing 16 compounds
+2026-03-29 23:12:39 - INFO - Processing complete: 16 valid, 0 invalid
+2026-03-29 23:12:39 - INFO - Extracting unique scaffolds
+2026-03-29 23:12:39 - INFO - Found 13 unique scaffolds
+2026-03-29 23:12:39 - INFO -   O=c1ccn(C2CC2)c2cc(N3CCNCC3)ccc12... (4 compounds)
+2026-03-29 23:12:39 - INFO -   C=C1CCCN(c2ccc3c(=O)ccn(C4CC4)c3c2)C1... (1 compounds)
+2026-03-29 23:12:39 - INFO -   O=c1ccn(C2CC2)c2cc(N3CCCCC3)ccc12... (1 compounds)
+2026-03-29 23:12:39 - INFO -   O=c1ccn(C2CC2)c2cc(N3CCCC3)ccc12... (1 compounds)
+2026-03-29 23:12:39 - INFO -   O=c1ccn(C2CC2)c2cc(N3C[C@@H]4C[C@H]3CN4)ccc12... (1 compounds)
+2026-03-29 23:12:39 - INFO - Saving training data to quinolones_training_data.csv
+2026-03-29 23:12:39 - INFO - Saved 16 compounds to quinolones_training_data.csv
+2026-03-29 23:12:39 - INFO - Saving scaffold analysis to quinolone_scaffolds.json
+2026-03-29 23:12:39 - INFO - Saved scaffold analysis to quinolone_scaffolds.json

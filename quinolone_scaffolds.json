@@ -1,0 +1,100 @@
+{
+  "unique_scaffolds": 13,
+  "total_compounds": 16,
+  "scaffolds": {
+    "C=C1CCCN(c2ccc3c(=O)ccn(C4CC4)c3c2)C1": {
+      "count": 1,
+      "compounds": [
+        "Avarofloxacin\u00a0\u00a0"
+      ],
+      "smiles": "C=C1CCCN(c2ccc3c(=O)ccn(C4CC4)c3c2)C1"
+    },
+    "O=c1ccn(C2CC2)c2cc(N3CCCCC3)ccc12": {
+      "count": 1,
+      "compounds": [
+        "Balofloxacin"
+      ],
+      "smiles": "O=c1ccn(C2CC2)c2cc(N3CCCCC3)ccc12"
+    },
+    "O=c1ccn(C2CC2)c2cc(N3CCNCC3)ccc12": {
+      "count": 4,
+      "compounds": [
+        "Cadrofloxacin ",
+        "Enrofloxacin ",
+        "Orbifloxacin\u00a0\u00a0",
+        "Sparfloxacin"
+      ],
+      "smiles": "O=c1ccn(C2CC2)c2cc(N3CCNCC3)ccc12"
+    },
+    "O=c1ccn(C2CC2)c2cc(N3CCCC3)ccc12": {
+      "count": 1,
+      "compounds": [
+        "Clinafloxacin "
+      ],
+      "smiles": "O=c1ccn(C2CC2)c2cc(N3CCCC3)ccc12"
+    },
+    "O=c1ccn(C2CC2)c2cc(N3C[C@@H]4C[C@H]3CN4)ccc12": {
+      "count": 1,
+      "compounds": [
+        "Danofloxacin (mesylate) "
+      ],
+      "smiles": "O=c1ccn(C2CC2)c2cc(N3C[C@@H]4C[C@H]3CN4)ccc12"
+    },
+    "O=c1ccn(-c2ccccn2)c2cc(N3CCC3)ccc12": {
+      "count": 1,
+      "compounds": [
+        "Delafloxacin"
+      ],
+      "smiles": "O=c1ccn(-c2ccccn2)c2cc(N3CCC3)ccc12"
+    },
+    "O=c1ccn(C2CC2)c2cc(N3C[C@@H]4NCCO[C@H]4C3)ccc12": {
+      "count": 1,
+      "compounds": [
+        "Finafloxacin\u00a0"
+      ],
+      "smiles": "O=c1ccn(C2CC2)c2cc(N3C[C@@H]4NCCO[C@H]4C3)ccc12"
+    },
+    "O=c1ccc2ncc(=O)n3c2n1C[C@@H]3CN1CCC(NCc2cc3c(cn2)OCCC3)CC1": {
+      "count": 1,
+      "compounds": [
+        "Gepotidacin "
+      ],
+      "smiles": "O=c1ccc2ncc(=O)n3c2n1C[C@@H]3CN1CCC(NCc2cc3c(cn2)OCCC3)CC1"
+    },
+    "O=c1ccn2c3c(c(N4CCNCC4)ccc13)OCC2": {
+      "count": 1,
+      "compounds": [
+        "Levofloxacin"
+      ],
+      "smiles": "O=c1ccn2c3c(c(N4CCNCC4)ccc13)OCC2"
+    },
+    "O=c1ccn2c3c(c(N4CCNCC4)ccc13)OCN2": {
+      "count": 1,
+      "compounds": [
+        "Marbofloxacin "
+      ],
+      "smiles": "O=c1ccn2c3c(c(N4CCNCC4)ccc13)OCN2"
+    },
+    "O=c1ccn(C2CC2)c2cc(N3C[C@@H]4CCCN[C@@H]4C3)ccc12": {
+      "count": 1,
+      "compounds": [
+        "Moxifloxacin Hydrochloride"
+      ],
+      "smiles": "O=c1ccn(C2CC2)c2cc(N3C[C@@H]4CCCN[C@@H]4C3)ccc12"
+    },
+    "O=c1occ(CN2CCN(c3ccc4c(=O)cc5n(c4c3)CS5)CC2)o1": {
+      "count": 1,
+      "compounds": [
+        "Prulifloxacin "
+      ],
+      "smiles": "O=c1occ(CN2CCN(c3ccc4c(=O)cc5n(c4c3)CS5)CC2)o1"
+    },
+    "O=c1ccn(C2CC2)c2cc(N3CCC4(CC4)C3)ccc12": {
+      "count": 1,
+      "compounds": [
+        "Sitafloxacin (hydrate) "
+      ],
+      "smiles": "O=c1ccn(C2CC2)c2cc(N3CCC4(CC4)C3)ccc12"
+    }
+  }
+}

@@ -1,0 +1,240 @@
+\documentclass[aspectratio=169]{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+
+\title{Docking-Guided Generation Workflow}
+\date{\today}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{1. Sequence Alignment}
+
+\begin{frame}{Sequence Alignment Used in This Campaign}
+\centering
+\includegraphics[width=0.96\linewidth]{__pycache__/sequence-alignment/GryA(PDB-TB)-GyrA(Uniprot-TB)-GyrA(Uniprot-Abs).png}
+
+\vspace{0.4em}
+\small
+Comparison shown: \textbf{GyrA(PDB-TB)} vs \textbf{GyrA(Uniprot-TB)} vs \textbf{GyrA(Uniprot-Abs)}
+\end{frame}
+
+\section{2. Docking Campaign Setup}
+
+\begin{frame}{Docking Campaign Inputs}
+\begin{itemize}
+  \item \textbf{Docking grid/folder:} \texttt{grid-H-removed\_2}
+  \item \textbf{Docking preparation:} Schr\"odinger protein preparation and LigPrep
+  \item \textbf{Readout type:} Raw Glide docking values (more negative = better)
+\end{itemize}
+
+\vspace{0.5em}
+\textbf{Generation output folder:} \texttt{generated\_compounds}
+\end{frame}
+
+\section{3. Docking-Guided Generation}
+
+\begin{frame}{Systematic Workflow}
+\begin{center}
+\Large
+Sequence Alignment
+$\rightarrow$
+Target/Binding-site confidence
+$\rightarrow$
+Docking Campaign
+$\rightarrow$
+Generation Ranking by Raw Glide Score
+\end{center}
+
+\vspace{0.6em}
+\begin{itemize}
+  \item Final readout file: \texttt{generated\_smiles\_with\_RAW\_glide\_scores.xlsx}
+  \item Ranking criterion: ascending raw Glide score.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Computer-Guided Structure Generation}
+\centering
+\begin{tikzpicture}[
+  scale=0.88,
+  transform shape,
+  node distance=0.60cm and 0.55cm,
+  block/.style={draw, rounded corners, align=center, minimum width=2.8cm, minimum height=0.72cm, fill=blue!8, font=\scriptsize},
+  arrow/.style={-{Latex[length=2.2mm]}, thick}
+]
+\node[block] (prior) {Generation rules:\\Keep high similarity\\to quinolones};
+\node[block, below=of prior] (seed) {Starting set:\\16 known\\quinolone drugs};
+\node[block, below=of seed] (sample) {Generate new\\molecular structures};
+\node[block, below=of sample] (valid) {Quality check:\\Remove invalid\\duplicates};
+\node[block, below=of valid] (out) {Candidate molecules\\ready for testing};
+
+\draw[arrow] (prior) -- (seed);
+\draw[arrow] (seed) -- (sample);
+\draw[arrow] (sample) -- (valid);
+\draw[arrow] (valid) -- (out);
+\end{tikzpicture}
+
+\vspace{0.2em}
+\scriptsize
+Method: Machine learning model trained to generate drug-like quinolone analogues
+\end{frame}
+
+\begin{frame}{Protein Binding Evaluation Workflow}
+\centering
+\begin{tikzpicture}[
+  node distance=0.8cm and 0.6cm,
+  block/.style={draw, rounded corners, align=center, minimum width=2.8cm, minimum height=0.85cm, fill=green!8},
+  arrow/.style={-{Latex[length=2.5mm]}, thick}
+]
+\node[block] (in) {New molecules};
+\node[block, right=of in] (ligprep) {Prepare 3D\\structure};
+\node[block, right=of ligprep] (glide) {Dock to target\\protein};
+\node[block, below=of ligprep] (raw) {Binding affinity\\score};
+\node[block, left=of raw] (rank) {Rank results\\and export};
+\node[block, right=of raw] (reward) {Scale for\\scoring};
+
+\draw[arrow] (in) -- (ligprep);
+\draw[arrow] (ligprep) -- (glide);
+\draw[arrow] (glide) -- (raw);
+\draw[arrow] (raw) -- (rank);
+\draw[arrow] (raw) -- (reward);
+\end{tikzpicture}
+
+\vspace{0.4em}
+\small
+(More negative binding score = stronger interaction with protein)
+\end{frame}
+
+\section{4. Results}
+
+\begin{frame}{Top 3 Docking-Guided Generated Structures (Raw Glide)}
+\begin{columns}[T,onlytextwidth]
+\column{0.33\textwidth}
+\centering
+\includegraphics[width=0.78\linewidth]{presentation_assets/structures/top_1.png}
+\vspace{0.2em}
+\begin{tabular}{lr}
+\toprule
+Raw Glide & -13.4556 \\
+Reward & 0.0346 \\
+\bottomrule
+\end{tabular}
+
+\column{0.33\textwidth}
+\centering
+\includegraphics[width=0.78\linewidth]{presentation_assets/structures/top_2.png}
+\vspace{0.2em}
+\begin{tabular}{lr}
+\toprule
+Raw Glide & -13.2090 \\
+Reward & 0.0368 \\
+\bottomrule
+\end{tabular}
+
+\column{0.33\textwidth}
+\centering
+\includegraphics[width=0.78\linewidth]{presentation_assets/structures/top_3.png}
+\vspace{0.2em}
+\begin{tabular}{lr}
+\toprule
+Raw Glide & -13.0388 \\
+Reward & 0.0384 \\
+\bottomrule
+\end{tabular}
+\end{columns}
+
+\vspace{0.3em}
+\small
+Data source: \texttt{generated\_compounds/generated\_smiles\_with\_RAW\_glide\_scores.xlsx}
+\end{frame}
+
+\begin{frame}{Additional Docking-Guided Structures (Raw Glide)}
+\begin{columns}[T,onlytextwidth]
+\column{0.5\textwidth}
+\centering
+\includegraphics[width=0.72\linewidth]{presentation_assets/structures/top_4.png}
+\vspace{0.2em}
+\begin{tabular}{lr}
+\toprule
+Raw Glide & -12.9360 \\
+Reward & 0.0394 \\
+\bottomrule
+\end{tabular}
+
+\column{0.5\textwidth}
+\centering
+\includegraphics[width=0.72\linewidth]{presentation_assets/structures/top_5.png}
+\vspace{0.2em}
+\begin{tabular}{lr}
+\toprule
+Raw Glide & -12.8956 \\
+Reward & 0.0398 \\
+\bottomrule
+\end{tabular}
+\end{columns}
+
+\vspace{0.3em}
+\small
+Continuation of top-ranked generated compounds from the same raw Glide campaign.
+\end{frame}
+
+\section{5. Docking Poses}
+
+\begin{frame}{Docking Pose Snapshots: Pose 1 and Pose 2}
+\begin{columns}[T,onlytextwidth]
+\column{0.5\textwidth}
+\centering
+\includegraphics[width=0.96\linewidth]{snapshots/pose-1.png}
+\vspace{0.2em}
+
+\small Pose 1
+
+\column{0.5\textwidth}
+\centering
+\includegraphics[width=0.96\linewidth]{snapshots/pose-2.png}
+\vspace{0.2em}
+
+\small Pose 2
+\end{columns}
+\end{frame}
+
+\begin{frame}{Docking Pose Overview (All)}
+\centering
+\includegraphics[width=0.94\linewidth]{snapshots/pose-all.png}
+
+\vspace{0.3em}
+\small Combined docking pose view from campaign snapshots.\\
+\small \textbf{Real docking score from CSV (MFX, best pose):} \texttt{r\_i\_docking\_score = -13.100}
+\end{frame}
+
+\section{6. Conclusion}
+
+\begin{frame}{Conclusion \& Next Step}
+\begin{itemize}
+  \item Alignment supports biologically relevant target context.
+  \item Docking campaign and generation are integrated in one pipeline.
+  \item Candidate prioritization is based on \textbf{raw Glide} ranking.
+\end{itemize}
+
+\vspace{0.8em}
+\centering
+\Large Next: select top-ranked compounds for follow-up validation
+\end{frame}
+
+\end{document}

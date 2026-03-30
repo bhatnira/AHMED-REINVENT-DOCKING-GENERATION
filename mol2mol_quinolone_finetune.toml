@@ -1,0 +1,133 @@
+# REINVENT Mol2Mol Fine-tuning Configuration for Quinolone Generation
+#
+# This configuration sets up a Mol2Mol transfer learning task to generate novel quinolones
+# optimized for Glide docking while conserving the quinolone core scaffold.
+#
+# The model learns to transform existing quinolones into new quinolones with improved
+# docking scores.
+#
+# Usage:
+#   python -m reinvent --config mol2mol_quinolone_finetune.toml
+
+[logging]
+level = "INFO"
+
+[mode]
+type = "transfer_learning"
+
+[transfer_learning]
+# Input section
+input_model_path = "mol2mol.prior"  # Pre-trained Mol2Mol model
+sampling_strategy = "multinomial"
+
+# Fine-tuning parameters
+epochs = 5
+batch_size = 64
+learning_rate = 0.0001
+
+# Use staged learning: start with high RL reward weight, gradually increase
+staged_learning = true
+
+# Output section
+output_model_path = "models/mol2mol_quinolone_glide.pt"
+checkpoint_dir = "models/checkpoints"
+
+[transfer_learning.data]
+# Training data: quinolones with good MIC90 values
+input_file = "quinolones_training_data.csv"
+smiles_column = "SMILES"
+property_column = "MIC90_numeric"
+
+# Data augmentation
+augment_smiles = true
+augmentation_factor = 2
+
+[transfer_learning.scoring]
+name = "glide_docking_scoring"
+# Weight for reinforcement learning
+rl_weight = 1.0
+
+# Scaffold constraints
+[[transfer_learning.scoring.constraints]]
+name = "scaffold_match"
+weight = 0.5
+parameters = """
+{
+    "scaffolds": [
+        "c1ccc2c(c1)c(c[nH]2)=O",
+        "c1ccc2c(c1F)c(c[nH]2)=O"
+    ],
+    "match_type": "substructure"
+}
+"""
+
+# Docking score component
+[[transfer_learning.scoring.components]]
+name = "glide_docking"
+weight = 1.0
+parameters = """
+{
+    "grid_zip": "/home/nbhatta1/Documents/ahmed-gen-dockingScore/grid-H-removed_2/grid-H-removed_2.zip",
+    "schrodinger_path": "/opt/schrodinger/2024-3",
+    "precision": "SP",
+    "timeout": 300
+}
+"""
+
+# Optional: Diversity component to avoid mode collapse
+[[transfer_learning.scoring.components]]
+name = "diversity"
+weight = 0.1
+parameters = """
+{
+    "similarity_type": "tanimoto",
+    "threshold": 0.7
+}
+"""
+
+[transfer_learning.validation]
+# Validation set size
+validation_split = 0.2
+
+# Monitor these metrics during training
+monitor_metrics = ["docking_score", "scaffold_match", "diversity"]
+
+# Early stopping
+early_stopping = true
+patience = 3
+min_delta = 0.01
+
+[transfer_learning.staged_learning]
+# Stage 1: Low RL weight, high reconstruction
+[[transfer_learning.staged_learning.stages]]
+name = "stage1_reconstruction"
+num_epochs = 2
+rl_weight = 0.1
+reconstruction_weight = 0.9
+learning_rate = 0.0001
+
+# Stage 2: Increase RL weight
+[[transfer_learning.staged_learning.stages]]
+name = "stage2_balanced"
+num_epochs = 2
+rl_weight = 0.5
+reconstruction_weight = 0.5
+learning_rate = 0.00005
+
+# Stage 3: Focus on RL
+[[transfer_learning.staged_learning.stages]]
+name = "stage3_rl_focus"
+num_epochs = 1
+rl_weight = 0.9
+reconstruction_weight = 0.1
+learning_rate = 0.00001
+
+[transfer_learning.checkpointing]
+save_every = 100  # iterations
+best_model = true
+keep_last_n = 3
+
+[transfer_learning.logging]
+log_file = "mol2mol_quinolone_training.log"
+tensorboard_log_dir = "tb_logs/mol2mol_quinolone"
+log_every = 10  # iterations

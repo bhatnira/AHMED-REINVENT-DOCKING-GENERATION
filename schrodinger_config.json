@@ -1,0 +1,18 @@
+{
+  "schrodinger": {
+    "path": "/opt/schrodinger/schrodinger2026-1",
+    "ligprep": "ligprep",
+    "glide": "glide",
+    "precision": "SP"
+  },
+  "grid": {
+    "path": "/home/nbhatta1/Documents/ahmed-gen-dockingScore/grid-H-removed_2/grid-H-removed_2.zip",
+    "maegz": "/home/nbhatta1/Documents/ahmed-gen-dockingScore/grid-H-removed_2/grid-H-removed_2.maegz",
+    "input": "/home/nbhatta1/Documents/ahmed-gen-dockingScore/grid-H-removed_2/grid-H-removed_2.in"
+  },
+  "scoring": {
+    "component": "SchrodingerGlideDockingScorer",
+    "reward_scaling": "exponential",
+    "timeout_per_molecule": 20
+  }
+}

@@ -1,0 +1,4 @@
+GRIDFILE   /home/nbhatta1/grid-H-removed_2/grid-H-removed_2.zip
+LIGANDFILE   /home/nbhatta1/docking-MFX-HRemoved/docking-MFX-HRemoved.maegz
+NREPORT   10000
+PRECISION   SP

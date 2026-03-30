@@ -1,0 +1,12 @@
+{
+  "transfer_learning": {
+    "input_model_path": "reinvent/models/mol2mol_generic.pt",
+    "input_smiles_path": "quinolones_training_data.csv",
+    "output_model_path": "transfer_learned_quinolone.pt",
+    "parameters": {
+      "epochs": 10,
+      "learning_rate": 0.0005,
+      "batch_size": 32
+    }
+  }
+}

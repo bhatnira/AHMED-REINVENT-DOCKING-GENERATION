@@ -1,0 +1,107 @@
+# REINVENT Sampling Configuration for Glide-Optimized Quinolone Generation
+#
+# This configuration uses the fine-tuned Mol2Mol model to generate novel quinolones
+# optimized for Glide docking scores.
+#
+# Usage:
+#   python -m reinvent --config sampling_quinolone_glide.toml
+
+[logging]
+level = "INFO"
+
+[mode]
+type = "sampling"
+
+[sampling]
+# Model to use for generation
+model_path = "models/mol2mol_quinolone_glide.pt"
+
+# Number of molecules to generate
+n_to_generate = 1000
+
+# Batch size for generation
+batch_size = 64
+
+# Output settings
+output_file = "generated_quinolones.smi"
+output_format = "smi"  # smi, csv, or json
+
+[sampling.model_parameters]
+# Model-specific settings
+temperature = 1.0
+top_k = null
+top_p = 0.9
+repetition_penalty = 1.2
+
+[scoring]
+name = "glide_docking_scoring"
+# Enable scoring during sampling
+score_during_generation = true
+
+# Glide docking component
+[[scoring.components]]
+name = "glide_docking"
+weight = 1.0
+parameters = """
+{
+    "grid_zip": "/home/nbhatta1/Documents/ahmed-gen-dockingScore/grid-H-removed_2/grid-H-removed_2.zip",
+    "schrodinger_path": "/opt/schrodinger/2024-3",
+    "precision": "SP",
+    "timeout": 300,
+    "normalize_scores": true
+}
+"""
+
+# Scaffold constraint
+[[scoring.components]]
+name = "scaffold_match"
+weight = 0.3
+parameters = """
+{
+    "scaffolds": [
+        "c1ccc2c(c1)c(c[nH]2)=O"
+    ],
+    "match_type": "substructure"
+}
+"""
+
+[sampling.post_processing]
+# Post-process generated molecules
+remove_duplicates = true
+sort_by_score = true
+score_threshold = null  # Keep all scored molecules
+
+# Filter for drug-like properties (Lipinski's rule of five)
+filter_drug_like = true
+parameters = """
+{
+    "max_mw": 500,
+    "max_logp": 5,
+    "max_hbd": 5,
+    "max_hba": 10,
+    "min_rotatable_bonds": 0,
+    "max_rotatable_bonds": 10
+}
+"""
+
+[sampling.output]
+# Detailed output format
+include_metadata = true
+columns = ["smiles", "id", "glide_docking_score", "scaffold_match", "mw", "logp"]
+
+# Save checkpoint during generation
+checkpoint_every = 100
+checkpoint_dir = "checkpoints/sampling"
+
+[sampling.memory]
+# Cache scored molecules to avoid rescoring
+cache_scores = true
+cache_file = "glide_scores_cache.json"
+
+# Limit cache size (for long runs)
+max_cache_size = 10000
+
+[sampling.logging]
+log_file = "sampling_quinolone_generation.log"
+tensorboard_log_dir = "tb_logs/sampling"
+log_every = 50

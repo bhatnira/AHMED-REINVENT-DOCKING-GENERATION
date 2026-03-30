@@ -1,0 +1,1 @@
+"${SCHRODINGER}/glide" grid-H-removed_2.in -OVERWRITE -HOST localhost -TMPLAUNCHDIR

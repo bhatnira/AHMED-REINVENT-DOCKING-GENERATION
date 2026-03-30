@@ -1,0 +1,46 @@
+2026-03-29 23:20:02,655 [INFO] Loading data from: quinolones_training_data.csv
+2026-03-29 23:20:02,656 [INFO] Loaded 16 molecules
+2026-03-29 23:20:02,656 [INFO] Generating Excel file: quinolones_structures_sorted.xlsx
+2026-03-29 23:20:02,656 [INFO] Generating structure images...
+2026-03-29 23:20:02,656 [INFO] Generating images: 1/16
+2026-03-29 23:20:02,707 [INFO] Generating images: 11/16
+2026-03-29 23:20:02,734 [INFO] Adding molecules to Excel...
+2026-03-29 23:20:02,736 [INFO] Added 10 molecules
+2026-03-29 23:20:02,741 [ERROR] Error: [Errno 2] No such file or directory: '/tmp/mol_2.png'
+Traceback (most recent call last):
+  File "/home/nbhatta1/Documents/ahmed-gen-dockingScore/generate_structures_excel.py", line 463, in main
+    processor.generate_excel(df, args.output)
+  File "/home/nbhatta1/Documents/ahmed-gen-dockingScore/generate_structures_excel.py", line 394, in generate_excel
+    self.excel_writer.save(output_file)
+  File "/home/nbhatta1/Documents/ahmed-gen-dockingScore/generate_structures_excel.py", line 279, in save
+    self.wb.save(output_file)
+  File "/home/nbhatta1/.local/lib/python3.9/site-packages/openpyxl/workbook/workbook.py", line 386, in save
+    save_workbook(self, filename)
+  File "/home/nbhatta1/.local/lib/python3.9/site-packages/openpyxl/writer/excel.py", line 294, in save_workbook
+    writer.save()
+  File "/home/nbhatta1/.local/lib/python3.9/site-packages/openpyxl/writer/excel.py", line 275, in save
+    self.write_data()
+  File "/home/nbhatta1/.local/lib/python3.9/site-packages/openpyxl/writer/excel.py", line 79, in write_data
+    self._write_images()
+  File "/home/nbhatta1/.local/lib/python3.9/site-packages/openpyxl/writer/excel.py", line 116, in _write_images
+    self._archive.writestr(img.path[1:], img._data())
+  File "/home/nbhatta1/.local/lib/python3.9/site-packages/openpyxl/drawing/image.py", line 48, in _data
+    img = _import_image(self.ref)
+  File "/home/nbhatta1/.local/lib/python3.9/site-packages/openpyxl/drawing/image.py", line 16, in _import_image
+    img = PILImage.open(img)
+  File "/home/nbhatta1/.local/lib/python3.9/site-packages/PIL/Image.py", line 3431, in open
+    fp = builtins.open(filename, "rb")
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/mol_2.png'
+2026-03-29 23:21:18,872 [INFO] Loading data from: quinolones_training_data.csv
+2026-03-29 23:21:18,873 [INFO] Loaded 16 molecules
+2026-03-29 23:21:18,874 [INFO] Generating Excel file: quinolones_structures_sorted.xlsx
+2026-03-29 23:21:18,874 [INFO] Generating structure images...
+2026-03-29 23:21:18,874 [INFO] Generating images: 1/16
+2026-03-29 23:21:18,921 [INFO] Generating images: 11/16
+2026-03-29 23:21:18,948 [INFO] Adding molecules to Excel...
+2026-03-29 23:21:18,950 [INFO] Added 10 molecules
+2026-03-29 23:21:18,957 [INFO] Excel file saved: quinolones_structures_sorted.xlsx
+2026-03-29 23:21:18,957 [INFO] Cleaning up temporary files...
+2026-03-29 23:21:18,958 [INFO] Completed! Total molecules: 16
+2026-03-29 23:21:18,958 [INFO] 
+✅ Success! Excel file created: quinolones_structures_sorted.xlsx

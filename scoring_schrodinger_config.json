@@ -1,0 +1,15 @@
+{
+  "name": "Schr\u00f6dinger Glide Docking",
+  "components": [
+    {
+      "name": "SchrodingerGlideDocking",
+      "weight": 1.0,
+      "parameters": {
+        "grid_zip": "/home/nbhatta1/Documents/ahmed-gen-dockingScore/grid-H-removed_2/grid-H-removed_2.zip",
+        "schrodinger_path": "/opt/schrodinger/schrodinger2026-1",
+        "precision": "SP",
+        "log_file": "logs/docking.log"
+      }
+    }
+  ]
+}

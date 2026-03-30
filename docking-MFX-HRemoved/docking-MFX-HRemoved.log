@@ -1,0 +1,79 @@
+Glide version 110136 (mmshare version 73136)
+mmshare         20a6d06af9
+glide-src       04e22ddce5
+psp-src         8fc7aae5a6
+macromodel-src  5ee4912ca9
+epik-src        5d12eb9895
+
+Copyright (c) Schrodinger, LLC.
+All Rights Reserved.
+
+--------------------------------------------------------------------------------
+JobId          : a0a2f411-2bdb-11f1-a9e2-bcfce71846e6
+Name           : docking-MFX-HRemoved
+Program        : Glide
+ClientVersion  : 2026-1 build 136
+Host           : panacea
+Dir            : /home/nbhatta1/docking-MFX-HRemoved
+HostEntry      : localhost
+JobHost        : panacea
+JobDir         : /home/nbhatta1/.schrodinger/tmp/nbhatta1/jobs/a0a2f411-2bdb-11f1-a9e2-bcfce71846e6
+JobSchrodinger : /opt/schrodinger/schrodinger2026-1
+Commandline    : /opt/schrodinger/schrodinger2026-1/glide /home/nbhatta1/docking-MFX-HRemoved/docking-MFX-HRemoved.in -OVERWRITE -NJOBS 1 -new -JOBNAME docking-MFX-HRemoved -HOST localhost -DISP append -VIEWNAME glide_docking -PROJ /home/nbhatta1/.schrodinger/tmp/Tmp_29Mar2026_2109_57917
+StartTime      : 2026-03-29-21:56:11
+Version        : 2026-1 build 136
+--------------------------------------------------------------------------------
+
+Running the optimized Glide.
+
+== Input settings ==
+
+GRIDFILE   /home/nbhatta1/grid-H-removed_2/grid-H-removed_2.zip
+LIGANDFILE   /home/nbhatta1/docking-MFX-HRemoved/docking-MFX-HRemoved.maegz
+NREPORT   10000
+PRECISION   SP
+
+== Grid info ==
+
+Receptor atoms: 24218
+Sites: 125
+Rough grid cells: (25, 25, 25)
+Fine grid cells: (64, 64, 64)
+Adaptive grid points: 168692
+Movable atoms: 0
+Excluded volumes: 0
+Peptide mode: false
+
+
+
+== Begin ligand loop ==
+
+LIG 1 (MFX): -13.105 kcal/mol (-13.2 gscore + 0.111 epik); 1.14 s
+LIG 2 (MFX): -7.404 kcal/mol (-8.45 gscore + 1.05 epik); 0.81 s
+
+== End ligand loop ==
+
+
+                                  Glide Sort                                  
+------------------------------------------------------------------------------
+REPORT OF BEST 2 POSES
+
+The receptor and sorted ligand structures were written to the Pose Viewer file:
+    docking-MFX-HRemoved_pv.maegz
+
+Final rankings based on original docking score.
+
+0 poses were rejected by the energy filters,
+    Coul+vdw Energy    <=     0.0
+    Hbond Interaction  <=     0.0
+    Metal Interaction  <=    10.0
+    GlideScore         <=   100.0
+    Docking Score      <=   100.0
+(If any of the above properties is not defined for a given pose,
+ the corresponding filter is not applied to that pose.)
+
+
+Exiting Glide
+Date: Sunday, March 29 2026, at 09:56:15 PM -0400
+CPU time (s): 2.9 user, 0.0 sys, 2.9 real
+Total elapsed time = 3 seconds (3 seconds)

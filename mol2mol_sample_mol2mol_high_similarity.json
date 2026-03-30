@@ -1,0 +1,8 @@
+{
+  "model_type": "Mol2Mol",
+  "prior_path": "/home/nbhatta1/Documents/ahmed-gen-dockingScore/mol2mol_high_similarity.prior",
+  "input_file": "/tmp/tmp4rpv9ulf.smi",
+  "temperature": 0.75,
+  "num_samples": 30,
+  "output_dir": "generated_molecules"
+}

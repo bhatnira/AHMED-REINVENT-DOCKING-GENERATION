@@ -1,0 +1,1 @@
+"${SCHRODINGER}/glide" docking-MFX-HRemoved.in -OVERWRITE -NJOBS 1 -new -JOBNAME docking-MFX-HRemoved -HOST localhost

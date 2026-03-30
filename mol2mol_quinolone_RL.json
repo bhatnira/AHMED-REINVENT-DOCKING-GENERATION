@@ -1,0 +1,12 @@
+{
+  "reinforcement_learning": {
+    "input_model_path": "transfer_learned_quinolone.pt",
+    "scoring_config": "scoring_schrodinger_config.json",
+    "parameters": {
+      "num_steps": 100,
+      "batch_size": 32,
+      "learning_rate": 0.001,
+      "sigma": 60
+    }
+  }
+}

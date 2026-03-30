@@ -1,0 +1,55 @@
+Glide version 110136 (mmshare version 73136)
+mmshare         20a6d06af9
+glide-src       04e22ddce5
+psp-src         8fc7aae5a6
+macromodel-src  5ee4912ca9
+epik-src        5d12eb9895
+
+Copyright (c) Schrodinger, LLC.
+All Rights Reserved.
+
+--------------------------------------------------------------------------------
+JobId          : 22e4777a-2bd9-11f1-9047-bcfce71846e6
+Name           : grid-H-removed_2
+Program        : Glide
+ClientVersion  : 2026-1 build 136
+Host           : panacea
+Dir            : /home/nbhatta1/grid-H-removed_2
+HostEntry      : localhost
+JobHost        : panacea
+JobDir         : /home/nbhatta1/.schrodinger/tmp/nbhatta1/jobs/22e4777a-2bd9-11f1-9047-bcfce71846e6
+JobSchrodinger : /opt/schrodinger/schrodinger2026-1
+Commandline    : /opt/schrodinger/schrodinger2026-1/glide grid-H-removed_2.in -OVERWRITE -HOST localhost -PROJ /home/nbhatta1/.schrodinger/tmp/Tmp_29Mar2026_2109_57917 -DISP ignore -VIEWNAME glide_gridgen_gui.GridGenPanel -TMPLAUNCHDIR
+StartTime      : 2026-03-29-21:38:21
+Version        : 2026-1 build 136
+--------------------------------------------------------------------------------
+
+Running the optimized Glide.
+
+== Input settings ==
+
+FORCEFIELD   OPLS_2005
+GRID_CENTER   40.075511490566036, 2.972990075471699, 22.301613905660375
+GRIDFILE   grid-H-removed_2.zip
+INNERBOX   10, 10, 10
+OUTERBOX   24.84640437414439, 24.84640437414439, 24.84640437414439
+RECEP_FILE   grid-H-removed_2.maegz
+
+Receptor atoms: 24218
+Sites: 125
+Rough grid cells: (25, 25, 25)
+Fine grid cells: (64, 64, 64)
+Adaptive grid points: 168692
+Force field: OPLS_2005
+Partial charges: from force field
+Charge/vdW scaling: from RECEP_VSCALE / RECEP_CCUT
+Movable atoms: 0
+Excluded volumes: 0
+Peptide mode: false
+Constraints: 0
+
+
+Exiting Glide
+Date: Sunday, March 29 2026, at 09:38:42 PM -0400
+CPU time (s): 19.8 user, 0.1 sys, 20.0 real
+Total elapsed time = 20 seconds (20 seconds)
