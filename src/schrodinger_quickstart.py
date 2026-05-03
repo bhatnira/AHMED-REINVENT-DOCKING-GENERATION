@@ -48,7 +48,7 @@ def demo_2_verify_configuration():
     print("="*80 + "\n")
     
     # Check Schrödinger config
-    config_file = Path("schrodinger_config.json")
+    config_file = Path(__file__).parent.parent / "configs" / "schrodinger_config.json"
     if config_file.exists():
         with open(config_file) as f:
             config = json.load(f)
@@ -86,7 +86,7 @@ def demo_3_data_files():
     print("  DEMO 3: Training Data Files")
     print("="*80 + "\n")
     
-    data_file = Path("quinolones_training_data.csv")
+    data_file = Path(__file__).parent.parent / "data" / "quinolones_training_data.csv"
     
     if data_file.exists():
         with open(data_file) as f:
@@ -132,7 +132,7 @@ def demo_4_create_configurations():
         ]
     }
     
-    scoring_file = "scoring_schrodinger_config.json"
+    scoring_file = Path(__file__).parent.parent / "configs" / "scoring_schrodinger_config.json"
     with open(scoring_file, 'w') as f:
         json.dump(scoring_config, f, indent=2)
     
@@ -147,7 +147,7 @@ def demo_4_create_configurations():
     transfer_config = {
         "transfer_learning": {
             "input_model_path": "reinvent/models/mol2mol_generic.pt",
-            "input_smiles_path": "quinolones_training_data.csv",
+            "input_smiles_path": str(Path(__file__).parent.parent / "data" / "quinolones_training_data.csv"),
             "output_model_path": "transfer_learned_quinolone.pt",
             "parameters": {
                 "epochs": 10,
@@ -157,7 +157,7 @@ def demo_4_create_configurations():
         }
     }
     
-    transfer_file = "mol2mol_quinolone_transfer.json"
+    transfer_file = str(Path(__file__).parent.parent / "configs" / "mol2mol_quinolone_transfer.json")
     with open(transfer_file, 'w') as f:
         json.dump(transfer_config, f, indent=2)
     

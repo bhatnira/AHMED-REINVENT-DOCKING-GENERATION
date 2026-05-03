@@ -63,34 +63,68 @@ This project enables using Glide docking scores as a reinforcement learning rewa
 
 ```
 ahmed-gen-dockingScore/
-├── glide_docking_scorer.py              # Core scoring module
-├── glide_docking_component.py           # REINVENT-compatible component
-├── quinolone_core.py                    # Quinolone structure definitions
-├── quinolone_data_processor.py          # Data preparation & results processing
-├── example_usage.py                     # Usage examples
+├── README.md                            # Main documentation
 │
-├── scoring_glide_docking.toml           # Glide scoring configuration
-├── mol2mol_quinolone_finetune.toml      # Mol2Mol fine-tuning config
-├── sampling_quinolone_glide.toml        # Generation/sampling config
+├── src/                                 # Python source code
+│   ├── glide_docking_scorer.py          # Core scoring module
+│   ├── glide_docking_component.py       # REINVENT-compatible component
+│   ├── quinolone_core.py                # Quinolone structure definitions
+│   ├── quinolone_data_processor.py      # Data preparation & results processing
+│   ├── example_usage.py                 # Usage examples
+│   ├── workflow.py                      # Complete workflow orchestrator
+│   ├── schrodinger_quickstart.py        # Quick setup demo
+│   └── ...
 │
-├── quinolones_MIC_with_structures.xlsx  # Training data (Excel)
-├── quinolones_training_data.csv         # Exported training data
-├── quinolone_scaffolds.json             # Extracted scaffolds
+├── data/                                # Data files
+│   ├── quinolones_MIC_with_structures.xlsx      # Training data (Excel)
+│   ├── quinolones_training_data.csv             # Exported training data
+│   ├── fluoroquinolones_schrodinger_vs.sdf      # SDF molecule file
+│   └── fluoroquinolones_dataset.csv             # Dataset files
 │
-├── grid-H-removed_2/                    # Glide grid directory
-│   ├── grid-H-removed_2.zip            # Grid file for docking
-│   ├── grid-H-removed_2.maegz          # Original receptor structure
+├── configs/                             # Configuration files
+│   ├── scoring_glide_docking.toml               # Glide scoring configuration
+│   ├── mol2mol_quinolone_finetune.toml          # Mol2Mol fine-tuning config
+│   ├── sampling_quinolone_glide.toml            # Generation/sampling config
+│   ├── schrodinger_config.json                  # Schrödinger setup config
+│   ├── quinolone_scaffolds.json                 # Extracted scaffolds
+│   ├── *.prior                                  # REINVENT prior models
+│   └── mol2mol_quinolone_*.json                 # Transfer learning configs
+│
+├── docs/                                # Documentation
+│   ├── QUICKSTART.md                    # Quick start guide
+│   ├── INSTALLATION_SUMMARY.md          # Installation instructions
+│   ├── SCHRODINGER_INTEGRATION_GUIDE.md # Schrödinger setup guide
+│   └── ...
+│
+├── presentation/                        # Research presentations
+│   ├── sequence_alignment_presentation.pdf
+│   └── ...
+│
+├── logs/                                # Application logs
+│   ├── workflow.log
+│   └── ...
+│
+├── docking-MFX-HRemoved/                # Glide grid directory
+│   ├── docking-MFX-HRemoved.zip         # Grid file for docking
+│   └── ...
+│
+├── docking_results/                     # Processed docking results
+│   ├── results_sorted_*.csv             # Sorted by docking score
+│   └── ...
+│
+├── generated_compounds/                 # Generated compounds
+│   ├── generated_smiles_for_finetuning.csv
+│   ├── docking_scores.json
 │   └── ...
 │
 ├── models/                              # Fine-tuned models
 │   ├── mol2mol_quinolone_glide.pt       # Fine-tuned Mol2Mol model
 │   └── checkpoints/                     # Training checkpoints
 │
-├── docking_results/                     # Processed results
-│   ├── results_sorted_*.csv             # Sorted by docking score
-│   └── ...
-│
-└── README.md                            # This file
+└── REINVENT4/                           # REINVENT4 framework (submodule)
+    ├── reinvent/
+    ├── configs/
+    └── ...
 ```
 
 ## Installation
@@ -146,12 +180,26 @@ unzip -l grid-H-removed_2/grid-H-removed_2.zip | head -20
 
 ## Quick Start
 
+### Running Scripts from the New Structure
+
+All Python scripts are now located in the `src/` directory. Run them from the project root:
+
+```bash
+# Run from project root
+cd /path/to/ahmed-gen-dockingScore
+python src/script_name.py
+
+# Or navigate to src/ first
+cd src/
+python script_name.py
+```
+
 ### Step 1: Prepare Training Data
 
 Extract and validate quinolone compounds from the Excel file:
 
 ```bash
-python quinolone_data_processor.py --mode prepare --mic90-threshold 50
+python src/quinolone_data_processor.py --mode prepare --mic90-threshold 50
 ```
 
 This will:
@@ -159,14 +207,14 @@ This will:
 - Filter for compounds with MIC90 ≤ 50 µM
 - Validate SMILES strings
 - Extract quinolone scaffolds
-- Save to `quinolones_training_data.csv`
+- Save to `data/quinolones_training_data.csv`
 
 ### Step 2: Fine-tune Mol2Mol Model
 
 Fine-tune REINVENT's Mol2Mol model for quinolone generation:
 
 ```bash
-python -m reinvent --config mol2mol_quinolone_finetune.toml
+python -m reinvent --config configs/mol2mol_quinolone_finetune.toml
 ```
 
 This will:
@@ -180,19 +228,19 @@ This will:
 Use the fine-tuned model to generate quinolones optimized for docking:
 
 ```bash
-python -m reinvent --config sampling_quinolone_glide.toml
+python -m reinvent --config configs/sampling_quinolone_glide.toml
 ```
 
 This will:
 - Generate 1000 novel quinolone structures
 - Score each with Glide docking
 - Sort by docking score
-- Save to `generated_quinolones.smi`
+- Save to `generated_compounds/generated_quinolones.smi`
 
 ### Step 4: Process and Analyze Results
 
 ```bash
-python quinolone_data_processor.py --mode process --input generated_quinolones.smi
+python src/quinolone_data_processor.py --mode process --input generated_compounds/generated_quinolones.smi
 ```
 
 This will:
@@ -209,23 +257,25 @@ Score SMILES from command line:
 
 ```bash
 # Score single SMILES
-python glide_docking_scorer.py \
-    --grid grid-H-removed_2/grid-H-removed_2.zip \
+python src/glide_docking_scorer.py \
+    --grid docking-MFX-HRemoved/docking-MFX-HRemoved.zip \
     --smiles "CCO" "CC(C)O" \
     --precision SP \
     --timeout 300
 
 # Score from file
-python glide_docking_scorer.py \
-    --grid grid-H-removed_2/grid-H-removed_2.zip \
-    --input molecules.smi \
-    --output results.json \
-    --log-file docking.log
+python src/glide_docking_scorer.py \
+    --grid docking-MFX-HRemoved/docking-MFX-HRemoved.zip \
+    --input data/molecules.smi \
+    --output docking_results/results.json \
+    --log-file logs/docking.log
 ```
 
 ### Using the REINVENT Component in Python
 
 ```python
+import sys
+sys.path.insert(0, 'src')
 from glide_docking_component import GlideDockingComponent
 
 # Create component
@@ -233,7 +283,7 @@ component = GlideDockingComponent()
 
 # Configure
 parameters = {
-    'grid_zip': 'grid-H-removed_2/grid-H-removed_2.zip',
+    'grid_zip': 'docking-MFX-HRemoved/docking-MFX-HRemoved.zip',
     'schrodinger_path': '/opt/schrodinger/2024-3',
     'precision': 'SP',
     'timeout': 300,
@@ -494,31 +544,31 @@ See `quinolone_core.py` for detailed structure definitions and SMARTS patterns.
 ### Example 1: Score a Few Molecules
 
 ```bash
-python example_usage.py --example 1
+python src/example_usage.py --example 1
 ```
 
 ### Example 2: Batch Process CSV
 
 ```bash
-python example_usage.py --example 2
+python src/example_usage.py --example 2
 ```
 
 ### Example 3: REINVENT Integration
 
 ```bash
-python example_usage.py --example 3
+python src/example_usage.py --example 3
 ```
 
 ### Example 4: Aggregate Results
 
 ```bash
-python example_usage.py --example 4
+python src/example_usage.py --example 4
 ```
 
 ### Run All Examples
 
 ```bash
-python example_usage.py --example 0 --verbose
+python src/example_usage.py --example 0 --verbose
 ```
 
 ## Performance Benchmarks

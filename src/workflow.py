@@ -34,12 +34,14 @@ import time
 class WorkflowConfig:
     """Workflow configuration and paths."""
     
-    BASE_DIR = Path(__file__).parent.absolute()
+    BASE_DIR = Path(__file__).parent.parent.absolute()
+    DATA_DIR = BASE_DIR / "data"
+    CONFIGS_DIR = BASE_DIR / "configs"
     
     # Data files
-    EXCEL_FILE = BASE_DIR / "quinolones_MIC_with_structures (1).xlsx"
-    TRAINING_CSV = BASE_DIR / "quinolones_training_data.csv"
-    SCAFFOLDS_JSON = BASE_DIR / "quinolone_scaffolds.json"
+    EXCEL_FILE = DATA_DIR / "quinolones_MIC_with_structures (1).xlsx"
+    TRAINING_CSV = DATA_DIR / "quinolones_training_data.csv"
+    SCAFFOLDS_JSON = CONFIGS_DIR / "quinolone_scaffolds.json"
     
     # Grid
     GRID_ZIP = BASE_DIR / "grid-H-removed_2/grid-H-removed_2.zip"
@@ -50,10 +52,10 @@ class WorkflowConfig:
     PRIOR_MODEL = "mol2mol.prior"
     
     # Configs
-    DATA_PREP_SCRIPT = BASE_DIR / "quinolone_data_processor.py"
-    SCORING_CONFIG = BASE_DIR / "scoring_glide_docking.toml"
-    TRAIN_CONFIG = BASE_DIR / "mol2mol_quinolone_finetune.toml"
-    SAMPLE_CONFIG = BASE_DIR / "sampling_quinolone_glide.toml"
+    DATA_PREP_SCRIPT = BASE_DIR / "src" / "quinolone_data_processor.py"
+    SCORING_CONFIG = CONFIGS_DIR / "scoring_glide_docking.toml"
+    TRAIN_CONFIG = CONFIGS_DIR / "mol2mol_quinolone_finetune.toml"
+    SAMPLE_CONFIG = CONFIGS_DIR / "sampling_quinolone_glide.toml"
     
     # Results
     RESULTS_DIR = BASE_DIR / "docking_results"

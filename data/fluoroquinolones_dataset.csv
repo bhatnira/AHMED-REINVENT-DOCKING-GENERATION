@@ -1,0 +1,23 @@
+Drug,SMILES,Structure,R1,R5,R6,R7,N-8 or C-8,IC50,CC50,MIC
+Sparfloxacin,C[C@@H]1CN(C[C@@H](N1)C)C2=C(C(=C3C(=C2F)N(C=C(C3=O)C(=O)O)C4CC4)N)F,=IMAGE("https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/"&A2&"/PNG"),Cyclopropyl,NH2,F,Piperazine,C-F,2,5,0.25
+Sitafloxacin,C1CC12CN(C[C@H]2N)C3=C(C=C4C(=C3Cl)N(C=C(C4=O)C(=O)O)[C@@H]5C[C@@H]5F)F.O,=IMAGE("https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/"&A3&"/PNG"),Fluorinated cyclopropyl,H,F,Pyrrolidine,C-Cl,2.5,2,0.25 (36)
+Clinafloxacin,C1CC1N2C=C(C(=O)C3=CC(=C(C(=C32)Cl)N4CCC(C4)N)F)C(=O)O,=IMAGE("https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/"&A4&"/PNG"),Cyclopropyl,H,F,Pyrrolidine,C-Cl,2.5,5,0.5
+Gatifloxacin,,=IMAGE("https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/"&A5&"/PNG"),Cyclopropyl,H,F,Piperazine,C-OCH3,3,4,0.12
+Ciprofloxacin,OC(=O)C1=CN(C2CC2)c3cc(N4CCNCC4)c(F)cc3C1=O,=IMAGE("https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/"&A6&"/PNG"),Cyclopropyl,H,F,Piperazine,C-H,3.5,6,0.5
+Moxifloxacin,COC1=C2C(=CC(=C1N3C[C@@H]4CCCN[C@@H]4C3)F)C(=O)C(=C(N2)C)C(=O)O,=IMAGE("https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/"&A7&"/PNG"),Cyclopropyl,H,F,Azabicyclo,C-OCH3,4.5,4,0.5
+Levofloxacin,C[C@H]1COC2=C3N1C=C(C(=O)C3=CC(=C2N4CCN(CC4)C)F)C(=O)O,=IMAGE("https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/"&A8&"/PNG"),Bridge C1-C8,H,F,Bridge C1-C8,C-H,5,12,0.5
+Ofloxacin,,=IMAGE("https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/"&A9&"/PNG"),Bridge C1-C8,H,F,Bridge C1-C8,C-H,10,20,1
+Gemifloxacin,O=C(O)c1c(N2CCNCC2)c(F)cc2c1c(c(F)cc2F)N(C)C(=O)C,=IMAGE("https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/"&A10&"/PNG"),Cyclopropyl,H,F,Pyrrolidine,N,11,6,4
+Garenoxacin,,=IMAGE("https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/"&A11&"/PNG"),Cyclopropyl,H,H,Azabicyclo,C-OCHF2,13,15,2
+Norfloxacin,,=IMAGE("https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/"&A12&"/PNG"),Ethyl,H,F,Piperazine,C-H,14,40,4
+Trovafloxacin,,=IMAGE("https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/"&A13&"/PNG"),Difluorophenyl,H,F,Bicyclique,N,15,25,16
+Grepafloxacin,,=IMAGE("https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/"&A14&"/PNG"),Cyclopropyl,CH3,F,Piperazine,C-H,16,15,1
+Pefloxacin,,=IMAGE("https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/"&A15&"/PNG"),Ethyl,H,F,Piperazine,C-H,37,40,8
+Tosufloxacin,,=IMAGE("https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/"&A16&"/PNG"),Difluorophenyl,H,F,Pyrrolidine,N,37,25,16
+Temafloxacin,,=IMAGE("https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/"&A17&"/PNG"),Difluorophenyl,H,F,Piperazine,C-H,40,35,4 (42)
+Fleroxacin,,=IMAGE("https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/"&A18&"/PNG"),Fluoroethyl,H,F,Piperazine,C-H,45,50,6.25 (39)
+Enoxacin,,=IMAGE("https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/"&A19&"/PNG"),Ethyl,H,F,Piperazine,N,50,25,8
+Oxolinic acid,,=IMAGE("https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/"&A20&"/PNG"),Ethyl,H,H,Bridge C6-C7,C-H,300,NC,32
+Flumequin,,=IMAGE("https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/"&A21&"/PNG"),Bridge C1-C8,H,F,H,Bridge C1-C8,500,NC,64
+Pipemidic acid,,=IMAGE("https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/"&A22&"/PNG"),Ethyl,H,H,Piperazine,N,"1,000",NC,128
+Nalidixic acid,,=IMAGE("https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/"&A23&"/PNG"),Ethyl,H,H,CH3,N,"1,100",NC,128

@@ -169,9 +169,9 @@ def check_data_files():
     all_ok = True
     
     data_files = {
-        'Training data': Path("quinolones_training_data.csv"),
-        'Scaffolds': Path("quinolone_scaffolds.json"),
-        'Structures Excel': Path("quinolones_structures_sorted.xlsx"),
+        'Training data': Path(__file__).parent.parent / "data" / "quinolones_training_data.csv",
+        'Scaffolds': Path(__file__).parent.parent / "configs" / "quinolone_scaffolds.json",
+        'Structures Excel': Path(__file__).parent.parent / "data" / "quinolones_structures_sorted.xlsx",
     }
     
     for file_name, file_path in data_files.items():
@@ -336,7 +336,7 @@ def generate_config_file():
         }
     }
     
-    config_file = Path("schrodinger_config.json")
+    config_file = Path(__file__).parent.parent / "configs" / "schrodinger_config.json"
     with open(config_file, 'w') as f:
         json.dump(config, f, indent=2)
     
