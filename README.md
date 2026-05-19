@@ -632,16 +632,7 @@ For issues or questions:
 3. Check Glide output in working directories
 4. Verify Schrödinger installation
 
-## Citation
 
-If you use this integration in published work, please cite:
-
-```
-Ahmed et al., 2026. REINVENT + Glide Docking Integration for 
-Structure-Based Quinolone Generation. [Your Institution]
-```
-
----
 
 **Last Updated**: March 2026  
 **Version**: 1.0  
